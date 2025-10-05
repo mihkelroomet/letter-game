@@ -10,6 +10,9 @@ extends Node2D
 @export var area_size: Vector2 = Vector2(400, 300)
 @export var markers: Array[Node2D] = []
 
+@export var random_letter := true
+@export var letter_pool_str := "QWERTASDFGZXCVB"
+
 @export var max_alive := 30
 var _alive := 0
 
@@ -52,6 +55,9 @@ func _apply_random_props(node: Node) -> void:
 			node.size = s
 	if random_mass:
 		node.gravity_scale = rng.randf_range(mass_range.x, mass_range.y)
+	if random_letter:
+		var i = rng.randi_range(0, letter_pool_str.length()-1)
+		node.letter = letter_pool_str.substr(i, 1)
 	if node.has_method("setup_from_spawner"):
 		node.call("setup_from_spawner", {"rng": rng})
 

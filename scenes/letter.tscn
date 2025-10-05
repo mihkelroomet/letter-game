@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://u7mg3rlswjwb"]
+[gd_scene load_steps=8 format=3 uid="uid://u7mg3rlswjwb"]
 
 [ext_resource type="Texture2D" uid="uid://baautglx5ku6e" path="res://pics/letter.png" id="1_kg060"]
 [ext_resource type="Script" uid="uid://dc1l1v247j8q3" path="res://scenes/letter.gd" id="1_s3w0n"]
@@ -8,6 +8,16 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s3w0n"]
 radius = 463.24
 height = 945.98
+
+[sub_resource type="SystemFont" id="SystemFont_s3w0n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_antxc"]
+font = SubResource("SystemFont_s3w0n")
+font_size = 600
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_antxc"]
+radius = 614.4
+height = 1228.8
 
 [node name="RigidBody2D" type="RigidBody2D"]
 physics_material_override = SubResource("PhysicsMaterial_kg060")
@@ -20,3 +30,25 @@ shape = SubResource("CapsuleShape2D_s3w0n")
 
 [node name="Sprite" type="Sprite2D" parent="Visuals"]
 texture = ExtResource("1_kg060")
+
+[node name="Label" type="Label" parent="Visuals"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.5
+offset_top = -327.5
+offset_right = 158.5
+offset_bottom = 327.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "A"
+label_settings = SubResource("LabelSettings_antxc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hover" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hover"]
+shape = SubResource("CapsuleShape2D_antxc")
