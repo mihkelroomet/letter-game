@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://u7mg3rlswjwb"]
+
+[ext_resource type="Texture2D" uid="uid://baautglx5ku6e" path="res://pics/letter.png" id="1_kg060"]
+[ext_resource type="Script" uid="uid://dc1l1v247j8q3" path="res://scenes/letter.gd" id="1_s3w0n"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kg060"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s3w0n"]
+radius = 463.24
+height = 945.98
+
+[node name="RigidBody2D" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_kg060")
+script = ExtResource("1_s3w0n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_s3w0n")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Sprite" type="Sprite2D" parent="Visuals"]
+texture = ExtResource("1_kg060")
